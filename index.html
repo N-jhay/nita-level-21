@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Nita · Level 21</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Phone-first birthday journey with a cake finale and a small set of playful side quests. */
+:root{
+  --bg:#0c0908; --surf:#15100e; --surf2:#1e1613; --line:rgba(244,236,227,.11);
+  --text:#f4ece3; --mute:#a09084; --maroon:#a02c3e; --honey:#e9b872; --flame:#ff9a3c;
+  --f-display:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
+  --f-body:'DM Sans',system-ui,-apple-system,sans-serif;
+  --f-mono:'DM Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font:400 15px/1.45 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--honey);outline-offset:2px}
+.mono{font-family:var(--f-mono);letter-spacing:.02em}
+
+#app{position:relative;width:100%;height:100%;height:100dvh;max-width:480px;min-height:0;margin:0 auto;display:flex;flex-direction:column;
+  padding-block:10px 12px;--glow:0;
+  background:radial-gradient(120% 55% at 50% 100%,rgba(255,130,40,calc(var(--glow)*.22)),transparent 70%)}
+
+/* header */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 10px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:8px;font:700 17px/1 var(--f-display);letter-spacing:-.01em}
+.brand i{font:500 11px/1 var(--f-mono);font-style:normal;color:var(--honey);border:1px solid var(--line);border-radius:99px;padding:4px 7px}
+.bar-r{display:flex;align-items:center;gap:10px}
+#clock{font:500 15px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--text)}
+#clock small{color:var(--mute);font-size:11px;margin-left:5px}
+.ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--mute);border:1px solid var(--line)}
+.ico svg{width:16px;height:16px}
+
+.screen{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+
+/* intro */
+#intro{justify-content:center;gap:22px;padding-bottom:6px}
+.avatar{width:84px;height:84px;border-radius:26px;object-fit:cover;object-position:50% 20%;border:1px solid var(--line)}
+.eyebrow{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#intro h1{margin:10px 0 0;font:700 clamp(44px,15vw,64px)/.95 var(--f-display);letter-spacing:-.035em;text-wrap:balance}
+#intro h1 em{font-style:normal;color:var(--honey)}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.notes li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.notes b{font:500 12px/1.6 var(--f-mono);color:var(--honey)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font:400 12px/1.4 var(--f-mono);color:var(--mute)}
+.meta span b{color:var(--text);font-weight:500}
+.btns{display:flex;flex-direction:column;gap:10px}
+.btn{height:52px;border-radius:16px;font:600 16px/1 var(--f-body);display:grid;place-items:center;transition:transform .12s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--honey);color:#2a1706}
+.btn.sec{border:1px solid var(--line);color:var(--mute)}
+.btn.sm{height:42px;border-radius:12px;padding:0 16px;font-size:14px;display:inline-grid}
+
+/* run */
+#run{gap:10px}
+.stage{position:relative;flex:0 0 clamp(150px,25vh,215px);border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--surf),var(--bg));overflow:hidden;display:grid;place-items:center}
+.scene{position:absolute;inset:36px 0 0;margin:auto;height:calc(100% - 42px);width:auto;max-width:100%;opacity:0;transition:opacity .6s;pointer-events:none}
+.scene.on{opacity:1}
+#sCake.on{pointer-events:auto;cursor:pointer}
+.read{position:absolute;left:12px;top:10px;font:500 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);z-index:2}
+.read b{display:block;font:600 22px/1.1 var(--f-mono);color:var(--text);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+
+.ov-body{fill:var(--surf2);stroke:var(--line)}
+.ov-line{stroke:var(--line)}
+.ov-knob{fill:var(--bg);stroke:var(--honey);stroke-width:1.5}
+.ov-disp{fill:#0a0605;stroke:var(--line)}
+.ov-text{font:500 13px var(--f-mono);fill:var(--flame)}
+.ov-win{fill:#0a0605;stroke:var(--line)}
+.ov-rack{stroke:var(--line);stroke-width:1.5}
+.ov-tin{fill:#3a2a22}
+.heat path{fill:none;stroke:#ffb36b;stroke-width:1.5;stroke-linecap:round;opacity:0;animation:rise 3s linear infinite}
+.heat path:nth-child(2){animation-delay:1s}.heat path:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}30%{opacity:.5}100%{opacity:0;transform:translateY(-14px)}}
+.bowl{fill:rgba(255,255,255,.03);stroke:var(--line);stroke-width:1.5}
+.plate{fill:var(--surf2);stroke:var(--line)}
+.frost{fill:var(--frost,#a02c3e);transition:fill .4s}
+.flame{fill:var(--flame);filter:drop-shadow(0 0 5px rgba(255,154,60,.9));transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.08) rotate(3deg)}}
+
+/* feed */
+#mid{position:relative;flex:1 1 0;min-height:0}
+#feed{position:absolute;inset:0}
+.card{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--surf2);border:1px solid var(--line);animation:cardin .7s ease both}
+@keyframes cardin{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.card .chip{position:absolute;left:12px;top:12px;padding:6px 9px;border-radius:99px;background:rgba(12,9,8,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(180deg,transparent,rgba(12,9,8,.88));font:500 15px/1.35 var(--f-body);text-wrap:balance}
+.card.message{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(22px,7vw,42px);background:radial-gradient(90% 80% at 0% 0%,rgba(160,44,62,.35),transparent 70%),var(--surf2)}
+.card.message .chip{position:static;align-self:flex-start;background:none;padding:0;color:var(--honey);backdrop-filter:none}
+.card.message p{margin:0;max-width:24ch;font:600 clamp(23px,6vw,34px)/1.15 var(--f-display);letter-spacing:-.025em;text-wrap:balance}
+#fin{position:absolute;inset:0;border-radius:22px;border:1px solid var(--line);background:radial-gradient(90% 70% at 50% 100%,rgba(255,130,40,.18),transparent 70%),var(--surf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px}
+#fin b{font:800 clamp(64px,24vw,104px)/.9 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--honey)}
+#fin span{color:var(--mute);max-width:26ch;text-wrap:balance}
+
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:16px;border-radius:22px;background:rgba(21,16,14,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(244,236,227,.18);box-shadow:0 -16px 40px rgba(0,0,0,.45);animation:up .35s cubic-bezier(.2,.8,.2,1) both;max-height:calc(100% + 170px);overflow:auto}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.sheet h2{margin:0;font:700 20px/1.15 var(--f-display);letter-spacing:-.015em}
+.sheet p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.sh-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.sh-top .mono{font-size:11px;color:var(--mute);white-space:nowrap}
+.sh-note{min-height:20px;margin-top:10px;font:500 13px/1.4 var(--f-mono);color:var(--honey)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);font:500 14px/1 var(--f-body);transition:background .15s,border-color .15s,transform .1s}
+.pill:active{transform:scale(.97)}
+.pill[aria-pressed="true"],.pill.on{border-color:var(--honey);background:rgba(233,184,114,.14)}
+.pill.used{opacity:.4;pointer-events:none}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;padding:0;border:2px solid transparent}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.tile[aria-pressed="true"]{border-color:var(--honey)}
+.tile[aria-pressed="true"]::after{content:"";position:absolute;inset:0;background:rgba(233,184,114,.28)}
+.tile[aria-pressed="true"]::before{content:"";position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--honey) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1706' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat;z-index:2}
+.swatch{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0}
+.swatch[aria-pressed="true"]{border-color:var(--text);box-shadow:0 0 0 2px var(--bg) inset}
+
+/* footer */
+.foot{flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ph b{font:600 15px/1.2 var(--f-display);letter-spacing:-.005em}
+.ph span{font:500 13px/1 var(--f-mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.track{position:relative;height:8px;border-radius:99px;background:var(--surf2);overflow:hidden;border:1px solid var(--line)}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--maroon),var(--honey));border-radius:99px;transition:width .4s linear}
+.tick{position:absolute;top:0;bottom:0;width:2px;background:var(--bg);z-index:2}
+.eta{font:400 12px/1 var(--f-mono);color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+.eta em{font-style:normal;color:var(--text)}
+#toast{position:absolute;left:50%;top:52px;transform:translate(-50%,-8px);z-index:20;max-width:92%;padding:10px 14px;border-radius:99px;background:var(--text);color:#1a0f0a;font:500 13px/1.2 var(--f-body);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* end card */
+#end{position:absolute;inset:0;z-index:30;overflow-y:auto;background:var(--bg);animation:cardin .9s ease both;padding-block:22px 28px;
+  background:radial-gradient(90% 50% at 50% 0%,rgba(160,44,62,.4),transparent 70%),var(--bg)}
+#end .wrap{display:flex;flex-direction:column;gap:22px}
+#end h1{margin:0;font:800 clamp(46px,15vw,70px)/.95 var(--f-display);letter-spacing:-.04em;text-wrap:balance}
+#end h1 em{font-style:normal;color:var(--honey)}
+#end .sub{margin:12px 0 0;font:500 20px/1.3 var(--f-display);color:var(--text)}
+.dev{border-top:1px solid var(--line);padding-top:18px}
+.dev p{margin:0 0 10px;color:var(--mute);max-width:40ch;text-wrap:pretty}
+.dev .dev-big{font:700 24px/1.15 var(--f-display);letter-spacing:-.02em;color:var(--text);margin-top:14px}
+.dev .sig{color:var(--honey);font-size:13px;margin:4px 0 0}
+#end .small{font:400 12px/1.5 var(--f-mono);color:var(--mute)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.fastflag{position:fixed;right:8px;bottom:8px;font:500 10px var(--f-mono);color:var(--mute);z-index:50}
+
+@media (max-height:720px){
+  #intro{justify-content:flex-start;overflow-y:auto;padding-top:12px;padding-bottom:12px}
+  #intro .notes li{padding:9px 0}
+  #run{gap:7px}
+  .stage{flex-basis:clamp(112px,22vh,170px)}
+  .foot{gap:5px}
+}
+@media (max-width:360px){
+  body{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  #app{padding-top:6px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+  .bar{padding-bottom:6px}
+  .card .cap{padding:36px 12px 12px;font-size:14px}
+  .sheet{padding:12px}
+  .eta{font-size:10px}
+}
+
+/* Quest experience */
+body.quest-active{padding:0}
+#app.quest-active{width:100%;max-width:none;margin:0;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+#app.quest-active .bar{display:none}
+#app:fullscreen{width:100vw;height:100dvh;max-width:none;margin:0}
+#run.quest-mode>.stage,#run.quest-mode>#mid,#run.quest-mode>.foot{display:none}
+#run.quest-mode{height:100%;min-height:0;gap:0}
+.quest{display:flex;flex-direction:column;min-height:0;height:100%;gap:10px}
+.quest-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex:0 0 auto}
+.quest-head .eyebrow{color:var(--honey)}
+.quest-title{margin:4px 0 0;font:800 clamp(22px,7vw,34px)/1 var(--f-display);letter-spacing:-.03em}
+.quest-xp{text-align:right;white-space:nowrap;font:500 12px/1.3 var(--f-mono);color:var(--mute)}
+.quest-xp b{display:block;color:var(--honey);font-size:16px}
+.quest-map{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:0 0 auto}
+.quest-map i{height:5px;border-radius:99px;background:var(--surf2);border:1px solid var(--line)}
+.quest-map i.done{background:var(--honey);border-color:var(--honey)}
+.quest-map i.active{background:var(--maroon);border-color:var(--maroon)}
+.quest-card{position:relative;flex:1 1 0;min-height:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surf2);animation:cardin .42s ease both}
+.quest-card img{width:100%;height:100%;object-fit:contain;object-position:center;background:#090706;display:block}
+.quest-card .quest-copy{position:absolute;left:12px;right:12px;bottom:12px;padding:20px 14px 12px;border-radius:14px;background:linear-gradient(180deg,transparent,rgba(12,9,8,.94));font:600 clamp(17px,5vw,24px)/1.15 var(--f-display);text-align:center;text-wrap:balance}
+.quest-card.message-card{display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(233,184,114,.18),transparent 55%),var(--surf2)}
+.quest-card.message-card .quest-copy{position:static;padding:0;background:none;font-size:clamp(24px,7vw,38px)}
+.quest-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;flex:0 0 auto}
+.quest-controls button{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surf2);display:grid;place-items:center;font:700 14px/1 var(--f-body)}
+.quest-controls .next{border:0;background:var(--honey);color:#2a1706}
+.quest-controls .next:disabled{opacity:.35}
+.quest-side{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:rgba(12,9,8,.82);backdrop-filter:blur(10px)}
+.quest-side[hidden]{display:none}
+.quest-side-box{width:100%;max-width:390px;border:1px solid rgba(244,236,227,.18);border-radius:20px;background:var(--surf);padding:18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.quest-side-box .eyebrow{color:var(--honey)}
+.quest-side-box h2{margin:8px 0 6px;font:800 clamp(24px,7vw,34px)/1.05 var(--f-display)}
+.quest-side-box p{margin:0 0 14px;color:var(--mute)}
+.quest-options{display:grid;gap:8px}
+.quest-options button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);padding:9px 12px;font-weight:600}
+.quest-options button.correct{border-color:var(--honey);background:rgba(233,184,114,.16)}
+.birthday-reveal{max-width:320px;margin:0 auto;text-align:center}
+.birthday-reveal img{display:block;width:100%;max-height:38vh;object-fit:cover;object-position:center 25%;border:1px solid var(--line);border-radius:20px;background:var(--surf2)}
+.birthday-reveal p{margin:10px 0 0;font:600 clamp(17px,5vw,22px)/1.25 var(--f-display);text-wrap:balance;color:var(--honey)}
+.quest-confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.quest-confetti i{position:absolute;top:-20px;width:7px;height:11px;animation:questFall 2.4s linear forwards}
+@keyframes questFall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <div class="brand">Nita <i>Level 21</i></div>
+    <div class="bar-r">
+      <div id="clock" class="mono">21:00<small>left</small></div>
+      <button class="ico" id="snd" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path id="sndw" d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="intro" class="screen">
+    <div>
+      <img class="avatar" src="p/08.jpg" alt="Nita">
+      <div class="eyebrow" style="margin-top:18px">A little trip through your greatest hits</div>
+      <h1>Nita: <em>Level 21</em></h1>
+    </div>
+    <ul class="notes">
+      <li><b>Level 1</b><span>44 photos, one very biased fan.</span></li>
+      <li><b>Side quest</b><span>Expect a few trick questions. I make no apologies.</span></li>
+      <li><b>Final boss</b><span>Make a wish. Cake is involved.</span></li>
+    </ul>
+    <div class="meta"><span>Destination <b>Level 21</b></span><span>Archive <b>44 photos</b></span><span>Time <b>21 minutes</b></span></div>
+    <div class="btns">
+      <button class="btn pri" id="go">Enter her birthday quest</button>
+      <div class="small mono" style="font-size:11px;color:var(--mute);text-align:center">Keep this page open for the full 21-minute journey.</div>
+    </div>
+  </section>
+
+  <section id="run" class="screen" hidden>
+    <div class="quest" id="quest" hidden>
+      <div class="quest-head">
+        <div>
+          <div class="eyebrow" id="questChapter">Chapter 1 · Origin story</div>
+          <h2 class="quest-title">Nita's Birthday Quest</h2>
+        </div>
+        <div class="quest-xp"><span>Memories</span><b id="questXp">1 / 44</b><span>Time left</span><b id="questTime">21:00</b></div>
+      </div>
+      <div class="quest-map" id="questMap" aria-label="Journey progress"></div>
+      <div class="quest-card" id="questCard"></div>
+      <div class="quest-controls">
+        <button class="next" id="questNext" type="button">Next memory →</button>
+      </div>
+      <div class="quest-side" id="questSide" hidden>
+        <div class="quest-side-box">
+          <div class="eyebrow" id="questSideTag">Side quest</div>
+          <h2 id="questSideTitle"></h2>
+          <p id="questSideText"></p>
+          <div class="quest-options" id="questOptions"></div>
+        </div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="read" id="read">Oven<b id="readV">20°C</b></div>
+
+      <svg id="sOven" class="scene" viewBox="0 0 260 170" aria-hidden="true">
+        <defs><radialGradient id="gl" cx="50%" cy="75%" r="75%"><stop offset="0" stop-color="#ffb04a"/><stop offset=".55" stop-color="#ff7a2a" stop-opacity=".75"/><stop offset="1" stop-color="#7a1f10" stop-opacity=".95"/></radialGradient></defs>
+        <rect x="10" y="8" width="240" height="154" rx="24" class="ov-body"/>
+        <line x1="10" y1="52" x2="250" y2="52" class="ov-line"/>
+        <circle cx="44" cy="30" r="9" class="ov-knob"/><circle cx="216" cy="30" r="9" class="ov-knob"/>
+        <rect x="76" y="19" width="108" height="22" rx="7" class="ov-disp"/>
+        <text id="ovTemp" x="130" y="35" text-anchor="middle" class="ov-text">20°C</text>
+        <rect x="34" y="64" width="192" height="84" rx="14" class="ov-win"/>
+        <rect id="ovGlow" x="34" y="64" width="192" height="84" rx="14" fill="url(#gl)" opacity="0"/>
+        <line x1="44" y1="126" x2="216" y2="126" class="ov-rack"/>
+        <g id="ovCakeG" opacity="0">
+          <path id="ovCake" d="M98 112 Q96 76 130 76 Q164 76 162 112 Z" fill="#e9b872" style="transform-box:fill-box;transform-origin:50% 100%"/>
+          <path d="M92 126 L98 106 H162 L168 126 Z" class="ov-tin"/>
+        </g>
+        <g class="heat" id="heat"><path d="M80 60 q6 -8 0 -16"/><path d="M130 60 q6 -8 0 -16"/><path d="M180 60 q6 -8 0 -16"/></g>
+      </svg>
+
+      <svg id="sBowl" class="scene" viewBox="0 0 260 170" aria-hidden="true">
+        <defs><clipPath id="bc"><path d="M52 66 H208 Q208 140 130 140 Q52 140 52 66Z"/></clipPath></defs>
+        <rect x="104" y="144" width="52" height="9" rx="4.5" class="ov-body"/>
+        <g clip-path="url(#bc)"><rect id="batter" x="40" y="140" width="180" height="0" fill="#e9b872" opacity=".92"/></g>
+        <path d="M52 66 H208 Q208 140 130 140 Q52 140 52 66Z" class="bowl"/>
+        <ellipse cx="130" cy="66" rx="78" ry="9" class="bowl"/>
+        <g id="drops"></g>
+      </svg>
+
+      <svg id="sCake" class="scene" viewBox="0 -24 260 214" aria-label="Cake">
+        <defs><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs>
+        <ellipse cx="130" cy="176" rx="106" ry="9" class="plate"/>
+        <rect x="48" y="112" width="164" height="62" rx="12" fill="#a8672f"/>
+        <rect x="46" y="104" width="168" height="24" rx="12" class="frost"/>
+        <rect x="60" y="118" width="14" height="24" rx="7" class="frost"/><rect x="92" y="118" width="14" height="16" rx="7" class="frost"/>
+        <rect x="124" y="118" width="14" height="28" rx="7" class="frost"/><rect x="158" y="118" width="14" height="18" rx="7" class="frost"/><rect x="188" y="118" width="14" height="26" rx="7" class="frost"/>
+        <rect x="76" y="68" width="108" height="48" rx="10" fill="#c58043"/>
+        <rect x="74" y="60" width="112" height="22" rx="11" class="frost"/>
+        <rect x="88" y="74" width="14" height="22" rx="7" class="frost"/><rect x="122" y="74" width="14" height="14" rx="7" class="frost"/><rect x="156" y="74" width="14" height="24" rx="7" class="frost"/>
+        <g id="tops"></g>
+        <g id="candles" opacity="0">
+          <g><rect x="86" y="16" width="28" height="46" rx="7" fill="#e9b872"/><text x="100" y="52" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="36" fill="#7a1f2b">2</text>
+            <line x1="100" y1="16" x2="100" y2="9" stroke="#f4ece3" stroke-width="1.5"/><path class="flame fl" d="M100 10 C94 3 96 -5 100 -12 C104 -5 106 3 100 10Z"/></g>
+          <g><rect x="146" y="16" width="28" height="46" rx="7" fill="#e9b872"/><text x="160" y="52" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="36" fill="#7a1f2b">1</text>
+            <line x1="160" y1="16" x2="160" y2="9" stroke="#f4ece3" stroke-width="1.5"/><path class="flame fl" d="M160 10 C154 3 156 -5 160 -12 C164 -5 166 3 160 10Z" style="animation-delay:.2s"/></g>
+        </g>
+        <g id="smoke"></g>
+      </svg>
+    </div>
+
+    <div id="mid">
+      <div id="feed"></div>
+      <div id="fin" hidden><b id="finT">2:00</b><span id="finS">One last level is loading.</span><button class="btn pri sm" id="blow" hidden style="margin-top:12px">Blow out candles</button></div>
+      <div class="sheet" id="sheet" hidden>
+        <div class="sh-top"><h2 id="shT"></h2><span class="mono" id="shA"></span></div>
+        <div id="shB"></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="ph"><b id="phN">Preparing</b><span id="phP">0%</span></div>
+      <div class="track"><div class="fill" id="fill"></div>
+        <i class="tick" style="left:20%"></i><i class="tick" style="left:40%"></i><i class="tick" style="left:70%"></i><i class="tick" style="left:90%"></i></div>
+      <div class="eta"><span id="etaL">The next chapter starts at 21</span><span id="etaR">Nita’s birthday quest</span></div>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" style="margin-bottom:14px">Quest complete · Level 21 unlocked</div>
+        <h1>Happy birthday, <em id="nm">Nita</em>.</h1>
+        <p class="sub">Level 21 unlocked. Your next adventure starts now.</p>
+      </div>
+      <div class="birthday-reveal">
+        <img id="birthdayReveal" alt="">
+        <p>Bonus guest unlocked: definitely not Nita 😂 Happy birthday, my love!</p>
+      </div>
+      <div class="dev">
+        <div class="eyebrow" style="margin-bottom:12px">One last thing</div>
+        <p class="dev-big">Happy 21st, Nita. I love doing life with you, and I can’t wait for our next chapter.</p>
+        <p class="sig mono" id="from"></p>
+      </div>
+      <div class="small">End credits: you being wonderful. Me, still very smitten.<br><button id="again" style="color:var(--mute);text-decoration:underline;font:inherit;padding:8px 0">Play the journey again</button></div>
+    </div>
+  </section>
+</main>
+<canvas id="confetti"></canvas>
+
+<script>
+(function(){
+'use strict';
+var NAME='Nita', FROM='your booboo', T=1260;
+var SPEED=(location.hash==='#fast')?30:1;
+var KEY='nita21.start', DONEKEY='nita21.done';
+var $=function(id){return document.getElementById(id)};
+var NS='http://www.w3.org/2000/svg';
+
+/* ---------- content ---------- */
+var P=function(src,d){return {t:'p',src:'p/'+src,d:d}};
+var M=function(text){return {t:'m',c:text}};
+var MEDIA=[
+ P('IMG-20241223-WA0029.jpg','Dec 2024'),
+ P('IMG-20241223-WA0030.jpg','Dec 2024'),
+ P('IMG-20241223-WA0032.jpg','Dec 2024'),
+ P('IMG-20241223-WA0033.jpg','Dec 2024'),
+ P('IMG-20251119-WA0004.jpg','Nov 2025'),
+ P('IMG-20251119-WA0009.jpg','Nov 2025'),
+ P('01.jpg','Nov 2025'),
+ P('02.jpg','Nov 2025'),
+ P('IMG-20260120-WA0006.jpg','Jan 2026'),
+ P('IMG-20260120-WA0008.jpg','Jan 2026'),
+ P('03.jpg','Jan 2026'),
+ P('04.jpg','Jan 2026'),
+ P('05.jpg','May 2026'),
+ P('IMG-20260517-WA0011.jpg','May 2026'),
+ P('06.jpg','Jun 2026'),
+ P('IMG-20260612-WA0031.jpg','Jun 2026'),
+ P('IMG-20260805-WA0004.jpg','Aug 2026'),
+ P('07.jpg','Aug 2026'),
+ P('08.jpg','Sep 2026'),
+ P('09.jpg','Sep 2026'),
+ P('IMG-20260928-WA0014.jpg','Sep 2026'),
+ P('IMG-20260928-WA0015.jpg','Sep 2026'),
+ P('10.jpg','Oct 2026'),
+ P('IMG-20261010-WA0020.jpg','Oct 2026'),
+ P('IMG-20261010-WA0052.jpg','Oct 2026'),
+ P('11.jpg','Oct 2026'),
+ P('12.jpg','Oct 2026'),
+ P('IMG-20261015-WA0003.jpg','Oct 2026'),
+ P('IMG-20261015-WA0010.jpg','Oct 2026'),
+ P('13.jpg','Oct 2026'),
+ P('IMG-20261017-WA0052.jpg','Oct 2026'),
+ P('14.jpg','Oct 2026'),
+ P('15.jpg','Nov 2026'),
+ P('IMG-20261105-WA0040.jpg','Nov 2026'),
+ P('16.jpg','Nov 2026'),
+ P('IMG-20261118-WA0003.jpg','Nov 2026'),
+ P('17.jpg','Nov 2026'),
+ P('18.jpg','Nov 2026'),
+ P('IMG-20261124-WA0132.jpg','Nov 2026'),
+ P('IMG-20261124-WA0158.jpg','Nov 2026')
+];
+MEDIA.forEach(function(c,i){c.n=i+1});
+var CARDS=MEDIA.slice(0,20).concat([
+ M('I’ve watched you become more yourself with every year. Getting to be beside you for this one is my favorite part.')
+],MEDIA.slice(20));
+var QUIPS=[
+ 'New level unlocked. Same legendary you.',
+ 'Plot twist: you’re still my favorite.',
+ 'Achievement unlocked: made me grin.',
+ 'Side quest: steal the spotlight. Again.',
+ 'You leveled up; my crush got worse.',
+ 'Main character energy. I brought snacks.',
+ 'Caught you being ridiculously lovable.',
+ 'Bonus points for being my person.',
+ 'No cheat code needed. You’re a natural.',
+ 'I would absolutely pick you for player two.',
+ 'This memory has been added to my favorites.',
+ 'You have main-character privileges. Naturally.'
+];
+var CARD_START=15, CARD_END=1140, CINT=(CARD_END-CARD_START)/CARDS.length;
+
+var PH=[
+ {n:'Chapter 1 · Origin story',e:225},
+ {n:'Chapter 2 · Plot thickens',e:495},
+ {n:'Chapter 3 · Main character',e:855},
+ {n:'Chapter 4 · Bonus levels',e:1125},
+ {n:'Level 21 unlocked',e:1260}
+];
+
+/* ---------- clock ---------- */
+var start=null, done={}, ing=0, curChore=null, curCard=-2, finalOn=false, blown=false, wishOn=false, soundOn=true;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function now(){return start==null?0:Math.min(T+1,(Date.now()-start)/1000*SPEED)}
+function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r}
+function seek(s){start=Date.now()-s/SPEED*1000}
+window.__seek=seek;
+
+/* ---------- sound ---------- */
+var ac=null;
+function ding(f,n){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var t0=ac.currentTime;[f,f*1.5].forEach(function(fr,i){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(0,t0+i*.12);g.gain.linearRampToValueAtTime(.12,t0+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+i*.12+(n||1.4));o.connect(g);g.connect(ac.destination);o.start(t0+i*.12);o.stop(t0+i*.12+(n||1.4)+.1)})}catch(e){}}
+$('snd').addEventListener('click',function(){soundOn=!soundOn;this.setAttribute('aria-pressed',soundOn);this.setAttribute('aria-label',soundOn?'Sound on':'Sound off');$('sndw').style.opacity=soundOn?1:0});
+
+/* ---------- toast ---------- */
+var tt;
+function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on')},3200)}
+
+/* ---------- start ---------- */
+var wl=null;
+function keepAwake(){try{if(navigator.wakeLock&&document.visibilityState==='visible'){navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}}catch(e){}}
+function begin(resumed){
+  $('intro').hidden=true;$('run').hidden=false;
+  if(!resumed){start=Date.now();ls(KEY,String(start))}
+  keepAwake();ding(520,.8);
+  if(SPEED>1){var f=document.createElement('div');f.className='fastflag';f.textContent='fast mode ×'+SPEED;document.body.appendChild(f)}
+  if(resumed)toast('Welcome back. The update kept going without you.');
+  render();
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){keepAwake();if(start!=null)render()}});
+
+/* ---------- scenes ---------- */
+function setScene(id){['sOven','sBowl','sCake'].forEach(function(s){$(s).classList.toggle('on',s===id)})}
+function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+
+/* ---------- cards ---------- */
+function buildCard(c,i){
+  var d=document.createElement('div');d.className='card'+(c.t==='m'?' message':'');
+  if(c.t==='p'){
+    d.innerHTML='<img alt="A birthday memory of Nita" src="'+c.src+'"><span class="chip">'+c.d+' · '+c.n+' / '+MEDIA.length+'</span><div class="cap">'+QUIPS[(c.n-1)%QUIPS.length]+'</div>';
+  }else{
+    d.innerHTML='<span class="chip">A little pause</span><p>'+c.c+'</p>';
+  }
+  return d}
+function showCard(i){
+  if(i===curCard)return;curCard=i;var f=$('feed');f.innerHTML='';
+  if(i>=0&&i<CARDS.length){f.appendChild(buildCard(CARDS[i],i));var nx=CARDS[i+1];if(nx&&nx.t==='p'){var im=new Image();im.src=nx.src}}
+}
+
+/* ---------- cake decorating ---------- */
+var FROST={maroon:'#a02c3e',honey:'#e9b872',cream:'#f4ece3'};
+var topCount=0;
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function addTop(kind){
+  if(topCount>=18)return;topCount++;var g=$('tops'),x=rnd(86,174),e;
+  if(kind==='sprinkles'){var cols=['#f4ece3','#e9b872','#7a1f2b','#ff9a3c'];for(var i=0;i<6;i++){e=el('rect',{x:rnd(82,172),y:rnd(63,76),width:7,height:2.4,rx:1.2,fill:cols[i%4],transform:'rotate('+rnd(0,180)+' '+x+' 70)'});g.appendChild(e)}return}
+  if(kind==='cherry'){e=el('g',{});e.appendChild(el('path',{d:'M0 0 Q4 -12 10 -16',stroke:'#4a7a3a','stroke-width':2,fill:'none','stroke-linecap':'round'}));e.appendChild(el('circle',{cx:0,cy:0,r:7,fill:'#b3172f'}));e.appendChild(el('circle',{cx:-2.5,cy:-2.5,r:2,fill:'#fff',opacity:.5}));e.setAttribute('transform','translate('+x+' '+rnd(58,64)+')')}
+  if(kind==='berries'){e=el('g',{});[[-6,2],[5,0],[0,-6]].forEach(function(p){e.appendChild(el('circle',{cx:p[0],cy:p[1],r:5,fill:'#3d2a6b'}));e.appendChild(el('circle',{cx:p[0]-1.5,cy:p[1]-1.5,r:1.4,fill:'#fff',opacity:.4}))});e.setAttribute('transform','translate('+x+' '+rnd(60,66)+')')}
+  if(kind==='stars'){e=el('path',{d:'M0 -8 L2.4 -2.4 L8 0 L2.4 2.4 L0 8 L-2.4 2.4 L-8 0 L-2.4 -2.4Z',fill:'#e9b872',transform:'translate('+x+' '+rnd(60,68)+') rotate('+rnd(-20,20)+')'})}
+  g.appendChild(e);
+  try{e.animate([{transform:(e.getAttribute('transform')||'')+' translate(0 -26)',opacity:0},{transform:e.getAttribute('transform')||'',opacity:1}],{duration:380,easing:'cubic-bezier(.3,1.4,.5,1)'})}catch(x2){}
+}
+function setFrost(k){$('sCake').style.setProperty('--frost',FROST[k])}
+
+/* ---------- bowl ---------- */
+function setBatter(n){var h=Math.min(1,n/6)*56;var b=$('batter');b.setAttribute('y',140-h);b.setAttribute('height',h)}
+function drop(color){var c=el('circle',{cx:rnd(105,155),cy:30,r:6,fill:color});$('drops').appendChild(c);
+  try{var a=c.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(46px)',opacity:1,offset:.8},{transform:'translateY(52px)',opacity:0}],{duration:650,easing:'ease-in'});a.onfinish=function(){c.remove()}}catch(e){c.remove()}}
+
+/* ---------- nudges ---------- */
+var NUDGES=[[100,'You are now aware of your tongue in your mouth.'],[340,'You just blinked on purpose.'],[470,'You are sitting up straighter now.'],[700,'Reading this twice to check? Yes, you are.'],[880,'You just swallowed. Sorry.'],[1050,'Nobody told you to smile. You are, a little.']];
+var nudged={};
+function nudges(t){NUDGES.forEach(function(n,i){if(!nudged[i]&&t>=n[0]&&t<n[0]+8&&!curChore){nudged[i]=1;toast(n[1])}})}
+
+/* ---------- chores ---------- */
+var CH={};
+function sheetOpen(c){$('sheet').hidden=false;$('shT').textContent=c.title;var b=$('shB');b.innerHTML='';c.build(b);var s=$('sheet');s.style.animation='none';void s.offsetWidth;s.style.animation=''}
+function sheetClose(){$('sheet').hidden=true;$('shB').innerHTML='';$('shA').textContent=''}
+function note(t){var n=$('shN');if(n)n.textContent=t}
+
+CH.captcha={s:40,e:150,title:'Verify it’s you',
+ build:function(b){
+  var sel={},ids=[2,4,6,8,10,12,14,16,18],h='<p style="margin:0 0 10px">Select all photos containing Nita.</p><div class="grid3">';
+  ids.forEach(function(n){h+='<button class="tile" aria-pressed="false" data-n="'+n+'" aria-label="Photo '+n+'"><img alt="" src="p/'+(n<10?'0':'')+n+'.jpg"></button>'});
+  h+='</div><div class="sh-note" id="shN"></div><div class="row" style="margin-top:6px"><button class="btn pri sm" id="verify">Verify</button></div>';
+  b.innerHTML=h;
+  b.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);if(on)sel[t.dataset.n]=1;else delete sel[t.dataset.n]})});
+  $('verify').addEventListener('click',function(){var n=Object.keys(sel).length;
+   if(n===9){note('Verified. Obviously.');setTimeout(function(){done.captcha=true;render()},1300)}
+   else if(n===0)note('Select at least one photo. They are all her.');
+   else note('Not quite. Hint: it is all of them.')})},
+ expire:function(){toast('Captcha skipped. We trust you.')}};
+
+var INGS=[['Flour','#f4ece3'],['Sugar','#fff'],['Eggs','#e9b872'],['Butter','#f3d98b'],['A pinch of sass','#a02c3e'],['21 years of experience','#ff9a3c']];
+CH.ing={s:215,e:440,title:'Add the ingredients',
+ build:function(b){
+  var h='<p style="margin:0 0 12px">Tap everything into the bowl. Order does not matter. Nothing here does.</p><div class="row" id="ingRow">';
+  INGS.forEach(function(x,i){h+='<button class="pill" data-i="'+i+'">'+x[0]+'</button>'});
+  h+='</div><div class="sh-note" id="shN"></div>';b.innerHTML=h;
+  var used={};
+  function refresh(){b.querySelectorAll('.pill').forEach(function(p){if(used[p.dataset.i])p.classList.add('used')})}
+  CH.ing._used=used;CH.ing._refresh=refresh;
+  b.querySelectorAll('.pill').forEach(function(p){p.addEventListener('click',function(){
+    var i=+p.dataset.i;if(used[i])return;used[i]=1;ing=Object.keys(used).length;setBatter(ing);drop(INGS[i][1]);refresh();
+    note(ing<6?ing+' of 6 added.':'Batter ready.');
+    if(ing>=6)setTimeout(function(){done.ing=true;render()},1200)})})},
+ expire:function(){var u=CH.ing._used||{};INGS.forEach(function(x,i){u[i]=1});ing=6;setBatter(6);toast('We added the rest for you.')}};
+
+CH.survey={s:520,e:620,title:'Mind reader test',
+ build:function(b){
+  b.innerHTML='<p style="margin:0 0 8px">Think of a number from 1 to 10. Double it. Add 10. Halve it. Now subtract the number you started with.</p><p style="margin:0 0 12px;color:var(--text)">Tap what you are left with.</p><div class="row" id="nrow"></div><div class="sh-note" id="shN"></div>';
+  var r=$('nrow');[3,4,5,6,7].forEach(function(n){var p=document.createElement('button');p.className='pill';p.textContent=n;r.appendChild(p);
+   p.addEventListener('click',function(){if(n===5){note('Five. Every time. Mind: read.');setTimeout(function(){done.survey=true;render()},1800)}else note('Check your maths. We do not make mistakes.')})})},
+ expire:function(){toast('Mind read anyway. It was five.')}};
+
+CH.still={s:630,e:690,title:'Do not tap this',
+ build:function(b){
+  b.innerHTML='<p style="margin:0 0 12px">Whatever you do, do not tap the button below.</p><div class="row"><button class="btn pri sm" id="yes">Do not tap</button></div><div class="sh-note" id="shN"></div>';
+  $('yes').addEventListener('click',function(){note('We knew you would.');setTimeout(function(){done.still=true;render()},1500)})},
+ expire:function(){toast('Impressive self-control. Suspicious.')}};
+
+CH.bear={s:780,e:840,title:'One more thing',
+ build:function(b){
+  b.innerHTML='<p style="margin:0 0 12px">For the next 30 seconds, do not think about a pink elephant.</p><div class="row"><button class="btn pri sm" id="yes">Okay</button></div><div class="sh-note" id="shN"></div>';
+  $('yes').addEventListener('click',function(){note('Too late. It is pink and it is wearing a hat.');setTimeout(function(){done.bear=true;render()},2200)})},
+ expire:function(){toast('Time is up. Elephant dismissed.')}};
+
+CH.decor={s:935,e:1130,title:'Decorate the cake',
+ build:function(b){
+  b.innerHTML='<p style="margin:0 0 12px">It is out and cooling. Pick a frosting, then add whatever you like.</p>'+
+   '<div class="row" style="margin-bottom:10px;align-items:center"><button class="swatch" data-k="maroon" style="background:#a02c3e" aria-label="Maroon frosting" aria-pressed="true"></button><button class="swatch" data-k="honey" style="background:#e9b872" aria-label="Honey frosting" aria-pressed="false"></button><button class="swatch" data-k="cream" style="background:#f4ece3" aria-label="Cream frosting" aria-pressed="false"></button></div>'+
+   '<div class="row"><button class="pill" data-t="sprinkles">Sprinkles</button><button class="pill" data-t="cherry">Cherry</button><button class="pill" data-t="berries">Berries</button><button class="pill" data-t="stars">Gold stars</button></div>'+
+   '<div class="row" style="margin-top:12px"><button class="btn pri sm" id="dDone">Looks good</button></div><div class="sh-note" id="shN"></div>';
+  b.querySelectorAll('.swatch').forEach(function(s){s.addEventListener('click',function(){b.querySelectorAll('.swatch').forEach(function(o){o.setAttribute('aria-pressed',o===s)});setFrost(s.dataset.k)})});
+  b.querySelectorAll('.pill').forEach(function(p){p.addEventListener('click',function(){addTop(p.dataset.t)})});
+  $('dDone').addEventListener('click',function(){done.decor=true;toast(topCount?'Excellent work. Very structural.':'Minimalist. Bold.');render()})},
+ expire:function(){if(!topCount){addTop('stars');addTop('stars');addTop('cherry')}toast('We finished it for you. Looks great.')}};
+
+var CHORES=['captcha','ing','survey','still','bear','decor'];
+
+function chores(t){
+  var active=null;
+  CHORES.forEach(function(id){var c=CH[id];if(t>=c.s&&t<c.e&&!done[id])active=id});
+  if(wishOn)return;
+  if(active!==curChore){
+    var prev=curChore;curChore=active;
+    if(prev&&!done[prev]){ /* window closed without action */ }
+    if(active){sheetOpen(Object.assign({},CH[active]))}else sheetClose();
+  }
+  /* expiry: any chore past its window and never done */
+  CHORES.forEach(function(id){var c=CH[id];if(t>=c.e&&!done[id]){done[id]=true;if(c.expire)c.expire()}});
+  if(curChore){$('shA').textContent='Continues on its own in '+fmt(CH[curChore].e-t)}
+}
+
+/* ---------- finale ---------- */
+var cakeOn=false;
+function lightUp(t){
+  var showC=t>=1160;$('candles').setAttribute('opacity',showC&&!blown?1:0);
+  var lit=t>=1205&&!blown;document.querySelectorAll('.fl').forEach(function(f){f.style.opacity=lit?1:0});
+}
+function enterFinal(){
+  if(finalOn)return;finalOn=true;wishOn=true;ding(784,2.2);
+  curChore=null;sheetClose();$('blow').hidden=false;$('blow').addEventListener('click',blow);
+}
+function blow(){
+  if(blown)return;blown=true;ls(DONEKEY,'1');lightUp(T);sheetClose();$('blow').hidden=true;$('finS').textContent='Happy birthday.';
+  var sm=$('smoke');for(var i=0;i<7;i++){var c=el('circle',{cx:100+(i%2?60:0)+rnd(-6,6),cy:6,r:rnd(4,8),fill:'#f4ece3',opacity:.5,filter:'url(#soft)'});sm.appendChild(c);try{c.animate([{transform:'translateY(0)',opacity:.5},{transform:'translateY(-'+rnd(40,70)+'px) translateX('+rnd(-14,14)+'px)',opacity:0}],{duration:1600,delay:i*90,fill:'forwards'})}catch(e){}}
+  ding(660,1.8);confetti();
+  setTimeout(showEnd,1700);
+}
+$('sCake').addEventListener('click',function(){var t=now();if(t<T)toast('Not yet. '+fmt(T-t)+' left.');else if(finalOn)blow()});
+
+function showEnd(){
+  $('nm').textContent=NAME;$('from').textContent='— '+FROM;$('end').hidden=false;$('run').hidden=true;
+}
+$('again').addEventListener('click',function(){ls(KEY,null);ls(DONEKEY,null);location.reload()});
+
+/* confetti */
+function confetti(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cv=$('confetti'),cx=cv.getContext('2d'),w=cv.width=innerWidth*devicePixelRatio,h=cv.height=innerHeight*devicePixelRatio,r=devicePixelRatio;
+  var cols=['#e9b872','#a02c3e','#f4ece3','#ff9a3c','#7a1f2b'],ps=[];
+  for(var i=0;i<150;i++)ps.push({x:w/2+rnd(-60,60)*r,y:h*.55,vx:rnd(-9,9)*r,vy:rnd(-17,-5)*r,s:rnd(5,10)*r,a:rnd(0,6),va:rnd(-.3,.3),c:cols[i%5]});
+  var t0=performance.now();
+  (function f(t){var dt=t-t0;cx.clearRect(0,0,w,h);ps.forEach(function(p){p.vy+=.35*r;p.x+=p.vx;p.y+=p.vy;p.vx*=.992;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-dt/4200);cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+    if(dt<4300)requestAnimationFrame(f);else cx.clearRect(0,0,w,h)})(t0);
+}
+
+/* ---------- render ---------- */
+function render(){
+  if(start==null)return;
+  var t=now(),rem=Math.max(0,T-t);
+  $('clock').innerHTML=fmt(rem)+'<small>left</small>';
+
+  var pi=0;while(pi<PH.length-1&&t>=PH[pi].e)pi++;
+  var pct=Math.min(100,t/T*100);
+  $('fill').style.width=pct+'%';
+  $('phN').textContent=t>=T?'Level 21 unlocked':PH[pi].n;$('phP').textContent=Math.floor(pct)+'%';
+
+  /* stage */
+  var heat=0,scene,rtxt,rval;
+  if(t<210){scene='sOven';var temp=Math.round(20+160*ease(t/200));$('ovTemp').textContent=temp+'°C';$('ovGlow').setAttribute('opacity',(.08+.3*ease(t/200)).toFixed(2));$('ovCakeG').setAttribute('opacity',0);rtxt='Preheating';rval=temp+'°C';heat=.3+.3*t/210}
+  else if(t<450){scene='sBowl';rtxt='Batter';rval=ing+' / 6';heat=.3}
+  else if(t<930){scene='sOven';var bp=(t-450)/480;$('ovTemp').textContent='180°C';$('ovGlow').setAttribute('opacity',(.7+.12*Math.sin(t*1.7)).toFixed(2));$('ovCakeG').setAttribute('opacity',1);
+    $('ovCake').style.transform='scale('+(.78+.22*ease(bp))+','+(.22+.78*ease(bp))+')';rtxt='Bake time left';rval=fmt(930-t);heat=.8}
+  else{scene='sCake';rtxt=t<1140?'Cooling':(t<T?'Candles':'Ready');rval=t<1140?'Out of the oven':(t<T?'Being lit':'Make a wish');heat=.55}
+  setScene(scene);$('read').firstChild.textContent=rtxt;$('readV').textContent=rval;
+  $('heat').style.display=(scene==='sOven'&&t>=450)?'':'none';
+  $('app').style.setProperty('--glow',heat.toFixed(2));
+  if(t>=930&&t<935&&!done._bell){done._bell=true;ding(880,1.6)}
+  lightUp(t);
+
+  /* feed / final panel */
+  var inFin=t>=CARD_END;
+  $('feed').hidden=inFin;$('fin').hidden=!inFin;
+  if(inFin){
+    var left=Math.max(0,T-t);$('finT').textContent=t>=T?'Done':(left>60?fmt(left):String(Math.ceil(left)));
+    if(!blown)$('finS').textContent=t>=T?'All memories unlocked. Make a wish, then tap the cake.':(left>60?'One last level is loading.':'Make your wish; the cake is ready.');
+  }else{
+    showCard(t<CARD_START?-1:Math.min(CARDS.length-1,Math.floor((t-CARD_START)/CINT)));
+  }
+
+  /* chores & finale */
+  if(t>=T){if(!finalOn){if(ls(DONEKEY)==='1'&&!blown){blown=true;showEnd();return}enterFinal()}}
+  else{chores(t);nudges(t)}
+}
+
+/* ---------- boot ---------- */
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var q=function(id){return document.querySelector('#'+id)};
+  var photos=[
+    'IMG-20241223-WA0029.jpg','IMG-20241223-WA0030.jpg','IMG-20241223-WA0032.jpg','IMG-20241223-WA0033.jpg',
+    'IMG-20250618-WA0030 (1).jpg','IMG-20250627-WA0001 (1).jpg','IMG-20250706-WA0009 (1).jpg','IMG-20250820-WA0003.jpg',
+    'IMG-20251119-WA0004.jpg','IMG-20251119-WA0009.jpg','01.jpg','02.jpg',
+    'IMG-20260120-WA0006.jpg','IMG-20260120-WA0008.jpg','03.jpg','04.jpg','05.jpg','IMG-20260517-WA0011.jpg',
+    '06.jpg','IMG-20260612-WA0031.jpg','07.jpg','IMG-20260805-WA0004.jpg','08.jpg','09.jpg',
+    'IMG-20260928-WA0014.jpg','IMG-20260928-WA0015.jpg','10.jpg','IMG-20261010-WA0020.jpg','IMG-20261010-WA0052.jpg',
+    '11.jpg','12.jpg','IMG-20261015-WA0003.jpg','IMG-20261015-WA0010.jpg','13.jpg','IMG-20261017-WA0052.jpg',
+    '14.jpg','15.jpg','IMG-20261105-WA0040.jpg','16.jpg','IMG-20261118-WA0003.jpg','17.jpg','18.jpg',
+    'IMG-20261124-WA0132.jpg','IMG-20261124-WA0158.jpg'
+  ];
+  var noticeTimer;
+  function notify(message){
+    var status=document.querySelector('#toast');
+    status.textContent=message;
+    status.classList.add('on');
+    clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(function(){status.classList.remove('on')},3200);
+  }
+  var media=[];
+  photos.forEach(function(src,i){media.push({t:'p',src:'p/'+src,label:i<4?'The early archive':(i<18?'A little flashback':'The good times lately')})});
+
+  var quips=[
+    'Level unlocked: even more unforgettable.',
+    'Plot twist: you are still my favorite person.',
+    'Achievement unlocked: made me smile.',
+    'Side quest: look cute. Again.',
+    'Bonus points for main-character energy.',
+    'This memory has permanent VIP status.',
+    'The days get better with you in them.',
+    'No cheat code required. You are just like this.'
+  ];
+  var items=[];
+  media.forEach(function(m,i){
+    m.caption=quips[i%quips.length];
+    items.push(m);
+    if(i===19||i===38)items.push({t:'m',caption:i===19?'I love how you keep finding new parts of yourself. I am always in your corner.':'Getting to love you and make new memories with you is my favorite part of every year.'});
+  });
+
+  var challenges=[
+    {at:10,title:'Quick check',text:'What is Nita famous for?',tag:'Side quest 1',options:['Main-character energy','Being forgettable','Not knowing snacks'],answer:0},
+    {at:25,title:'Memory match',text:'The best part of the journey so far?',tag:'Side quest 2',options:['The cake','You being here','The 21-minute wait'],answer:1},
+    {at:40,title:'Final boss question',text:'Who is cheering for you the hardest?',tag:'Side quest 3',options:['Everybody else','The cake','Your biggest fan'],answer:2}
+  ];
+  var passed={}, index=0, found=0, questStartTime=0, questTimer=null, questFinished=false;
+  var questStarted=false, screenLock=null;
+  var QUEST_DURATION=21*60*1000;
+  var SLOT_DURATION=QUEST_DURATION/items.length;
+
+  function map(){
+    var el=document.querySelector('#questMap');el.innerHTML='';
+    var total=4;
+    var chapter=Math.floor(index/Math.max(1,(items.length-1)/4));
+    for(var i=0;i<total;i++){var dot=document.createElement('i');dot.className=i<chapter?'done':(i===chapter?'active':'');el.appendChild(dot)}
+  }
+  function chapterName(){
+    if(index<12)return 'Chapter 1 · The early memories';
+    if(index<25)return 'Chapter 2 · The smile collection';
+    if(index<38)return 'Chapter 3 · Main-character moments';
+    if(index<items.length-1)return 'Chapter 4 · Almost 21';
+    return 'Final chapter · Level 21';
+  }
+  function foundCount(){return media.filter(function(m,mi){return items.slice(0,index+1).indexOf(m)>=0}).length}
+  function render(){
+    var card=document.querySelector('#questCard');card.className='quest-card';card.innerHTML='';
+    document.querySelector('#questSide').hidden=true;
+    var item=items[index];
+    if(item.t==='m'){
+      card.classList.add('message-card');
+      card.innerHTML='<div class="quest-copy">'+item.caption+'</div>';
+    }else{
+      card.innerHTML='<img alt="A special memory of Nita" src="'+item.src+'"><div class="quest-copy">'+item.caption+'</div>';
+    }
+    found=Math.max(found,foundCount());
+    document.querySelector('#questChapter').textContent=chapterName();
+    document.querySelector('#questXp').textContent=found+' / '+media.length;
+    document.querySelector('#questNext').disabled=index===items.length-1;
+    document.querySelector('#questNext').textContent=index===items.length-1?'Level 21 unlocks at 00:00':'Next memory →';
+    map();
+    var challenge=challenges.filter(function(c){return c.at===index&&!passed[c.at]})[0];
+    if(challenge)showChallenge(challenge);
+  }
+  function begin(){
+    if(questStarted)return;
+    questStarted=true;
+    var app=document.querySelector('#app'),run=document.querySelector('#run'),quest=document.querySelector('#quest');
+    document.querySelector('#intro').hidden=true;
+    document.body.classList.add('quest-active');
+    app.classList.add('quest-active');
+    run.hidden=false;run.classList.add('quest-mode');quest.hidden=false;
+    index=0;found=0;questStartTime=Date.now();questFinished=false;render();updateClock();
+    questTimer=setInterval(updateClock,250);
+    holdAwake();
+    document.addEventListener('visibilitychange',onVisibilityChange);
+    if(app.requestFullscreen){
+      app.requestFullscreen().catch(function(){notify('For a bigger view, use your browser’s full-screen control.')});
+    }else{
+      notify('For a bigger view, use your browser’s full-screen control.');
+    }
+  }
+  function holdAwake(){
+    if(!navigator.wakeLock||document.visibilityState!=='visible')return;
+    navigator.wakeLock.request('screen').then(function(lock){screenLock=lock}).catch(function(){notify('Keep this page open so the 21-minute journey can finish.')});
+  }
+  function onVisibilityChange(){
+    if(document.visibilityState==='visible'){holdAwake();updateClock()}
+  }
+  function updateClock(){
+    if(questFinished||!questStarted)return;
+    var elapsed=Date.now()-questStartTime;
+    var remaining=Math.max(0,QUEST_DURATION-elapsed);
+    var seconds=Math.ceil(remaining/1000);
+    var minutes=Math.floor(seconds/60),part=seconds%60;
+    document.querySelector('#questTime').textContent=(minutes<10?'0':'')+minutes+':'+(part<10?'0':'')+part;
+    if(remaining<=0){finish();return}
+    var timedIndex=Math.min(items.length-1,Math.floor(elapsed/SLOT_DURATION));
+    if(timedIndex>index){index=timedIndex;render()}
+  }
+  function advance(){
+    if(index<items.length-1){index++;render();return}
+  }
+  function showChallenge(c){
+    var side=document.querySelector('#questSide');document.querySelector('#questSideTag').textContent=c.tag;document.querySelector('#questSideTitle').textContent=c.title;document.querySelector('#questSideText').textContent=c.text;
+    var opts=document.querySelector('#questOptions');opts.innerHTML='';
+    c.options.forEach(function(text,i){
+      var b=document.createElement('button');b.textContent=text;b.addEventListener('click',function(){
+        if(i===c.answer){
+          b.classList.add('correct');passed[c.at]=true;
+          setTimeout(function(){side.hidden=true},650);
+        }else{
+          b.textContent=text+' · try again';
+          b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:220});
+        }
+      });opts.appendChild(b);
+    });
+    side.hidden=false;
+  }
+  function finish(){
+    if(questFinished)return;
+    questFinished=true;
+    clearInterval(questTimer);
+    document.removeEventListener('visibilitychange',onVisibilityChange);
+    if(screenLock)screenLock.release();
+    var run=document.querySelector('#run'),end=document.querySelector('#end');
+    run.hidden=true;run.classList.remove('quest-mode');end.hidden=false;
+    document.querySelector('#nm').textContent='Nita';document.querySelector('#from').textContent='— your booboo';
+    var reveal=document.querySelector('#birthdayReveal');
+    reveal.src='p/wee.JPG';
+    reveal.alt='A cheeky surprise guest for Nita’s birthday';
+    confetti();
+  }
+  function confetti(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var el=document.createElement('div');el.className='quest-confetti';
+    for(var i=0;i<36;i++){var p=document.createElement('i');p.style.left=(Math.random()*100)+'%';p.style.background=['#e9b872','#a02c3e','#f4ece3','#ff9a3c'][i%4];p.style.setProperty('--drift',(Math.random()*160-80)+'px');p.style.animationDelay=(Math.random()*0.5)+'s';el.appendChild(p)}
+    document.body.appendChild(el);setTimeout(function(){el.remove()},3000);
+  }
+
+  document.querySelector('#go').addEventListener('click',begin);
+  document.querySelector('#questNext').addEventListener('click',advance);
+})();
+</script>
+
+</body>
+</html>
